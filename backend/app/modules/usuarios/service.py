@@ -64,6 +64,11 @@ def actualizar(db: Session,id_usuario: int,datos: UsuarioUpdate,id_actual: int,i
     ):
         raise CambioPropioNoPermitido()
 
+    if cambios.get("rol") == "administrador" and cambios.get("estado") == "inactivo" and id_usuario == 1:
+        raise CambioPropioNoPermitido()
+
+
+
     usuario = obtener(db, id_usuario)
     password = cambios.pop("password", None)
     antes = {campo: getattr(usuario, campo) for campo in cambios}
